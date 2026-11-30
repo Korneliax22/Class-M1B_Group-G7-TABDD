@@ -1,0 +1,8 @@
+InstrukcjaModuluPostgreSQLDanych.pdf
+benchmark_tbdd.png
+instrukcje_i_pliki/
+data_dev/
+data_benchmark/
+__pycache__/
+venv/
+.env
