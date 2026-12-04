@@ -91,7 +91,7 @@ def main() -> None:
     if sample_poi and sample_poi.get("location"):
         lon, lat = sample_poi["location"]["coordinates"]
     else:
-        lon, lat = -75.1652, 39.9526
+        print("No sample POI with a valid location found.")
 
     max_dist_rad = 5.0 / EARTH_RADIUS_KM
 
