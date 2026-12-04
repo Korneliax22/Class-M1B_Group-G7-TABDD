@@ -71,7 +71,10 @@ def transform_review(rev: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
     date_val = rev.get("date")
     if not date_val:
-        date_val = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+        print(f"[WARN] Missing date for review_id={rev.get('review_id')}")
+        date_str = None
+    else:
+        date_str = str(date_val)
 
     return {
         "review_id": rev.get("review_id"),
