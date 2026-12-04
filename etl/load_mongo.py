@@ -93,6 +93,13 @@ def transform_activity(act: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not act.get("user_id") or not act.get("business_id"):
         return None
 
+    raw_ts = act.get("timestamp")
+    if not raw_ts:
+        print(f"[WARN] Missing timestamp for user_id={act.get('user_id')}, business_id={act.get('business_id')}")
+        ts_str = None
+    else:
+        ts_str = str(raw_ts)
+
     return {
         "user_id": act["user_id"],
         "business_id": act["business_id"],
