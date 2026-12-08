@@ -36,9 +36,10 @@ class MongoRepository:
     ) -> List[Dict[str, Any]]:
         """
         Finds POIs within radius_km of (lat, lon) using GeoJSON Point and $nearSphere.
-        Note: $maxDistance for $nearSphere on GeoJSON Point is expressed in radians.
+        Note: $maxDistance for $nearSphere on a GeoJSON Point is expressed in meters
+        (radians are used only for legacy coordinate pairs).
         """
-        max_distance_radians = float(radius_km) / EARTH_RADIUS_KM
+        max_distance_meters = float(radius_km) * 1000
 
         query: Dict[str, Any] = {
             "location": {
@@ -47,7 +48,7 @@ class MongoRepository:
                         "type": "Point",
                         "coordinates": [float(lon), float(lat)],
                     },
-                    "$maxDistance": max_distance_radians,
+                    "$maxDistance": max_distance_meters,
                 }
             }
         }
