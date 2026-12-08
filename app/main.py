@@ -18,7 +18,7 @@ app.include_router(pois.router)
 app.include_router(search.router)
 
 
-@app.get("/api/health")
+@app.get("/api/health", response_model=dict[str, str])
 def health():
     checks = {
         "postgres": lambda: len(pg.get_all_users(limit=1)),

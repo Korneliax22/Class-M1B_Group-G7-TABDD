@@ -17,7 +17,7 @@ def hydrate(hits):
             **core[bid],
             "score": hit.get("score"),
             "address": d.get("address"),
-            "categories": d.get("categories_list", []),
+            "categories_list": d.get("categories_list", []),
             "latitude": d.get("latitude"),
             "longitude": d.get("longitude"),
         })
