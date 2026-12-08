@@ -3,8 +3,9 @@ from uuid import uuid4
 import psycopg2
 from fastapi import APIRouter, HTTPException
 
-from app.db import pg
-from app.schemas import PreferencesUpdate, UserCreate
+from app import services
+from app.db import mongo, pg
+from app.schemas import ActivityCreate, PreferencesUpdate, UserCreate
 
 router = APIRouter(prefix="/api/users", tags=["users"])
 
@@ -37,3 +38,42 @@ def update_preferences(user_id: str, body: PreferencesUpdate):
     if user is None:
         raise HTTPException(404, "User not found")
     return user
+
+
+@router.get("/{user_id}/profile")
+def get_profile(user_id: str):
+    profile = services.profile(user_id)
+    if profile is None:
+        raise HTTPException(404, "User not found")
+    return profile
+
+
+@router.get("/{user_id}/favorites")
+def get_favorites(user_id: str):
+    return pg.get_user_favorites(user_id)
+
+
+@router.post("/{user_id}/favorites/{business_id}", status_code=201)
+def add_favorite(user_id: str, business_id: str):
+    try:
+        added = pg.add_favorite(user_id, business_id)
+    except psycopg2.errors.ForeignKeyViolation:
+        raise HTTPException(404, "User or POI not found")
+    if added:
+        mongo.log_activity(user_id, business_id, "add_favorite")
+    return {"added": added}
+
+
+@router.delete("/{user_id}/favorites/{business_id}")
+def remove_favorite(user_id: str, business_id: str):
+    return {"removed": pg.remove_favorite(user_id, business_id)}
+
+
+@router.get("/{user_id}/activity")
+def get_activity(user_id: str, limit: int = 30):
+    return mongo.get_user_activity(user_id, limit)
+
+
+@router.post("/{user_id}/activity", status_code=201)
+def log_activity(user_id: str, body: ActivityCreate):
+    return mongo.log_activity(user_id, body.business_id, body.action)

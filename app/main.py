@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import mongo, pg, qdrant
-from app.routers import pois, users
+from app.routers import pois, search, users
 
 app = FastAPI(title="Smart Tourism API")
 
@@ -15,6 +15,7 @@ app.add_middleware(
 
 app.include_router(users.router)
 app.include_router(pois.router)
+app.include_router(search.router)
 
 
 @app.get("/api/health")
