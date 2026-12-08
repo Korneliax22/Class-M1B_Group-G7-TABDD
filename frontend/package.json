@@ -10,6 +10,7 @@
     "gen:api": "npx -y openapi-typescript@7 http://127.0.0.1:8000/openapi.json -o src/schema.d.ts"
   },
   "dependencies": {
+    "@picocss/pico": "^2.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

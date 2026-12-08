@@ -1,17 +1,4 @@
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0;
-}
-
-.app {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ccc;
+/* everything else is styled by Pico.css */
+.error {
+  color: var(--pico-del-color);
 }
