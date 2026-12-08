@@ -22,7 +22,7 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
 }
 
 export const api = {
-  users: () => request<User[]>('/users'),
+  users: () => request<User[]>('/users?limit=1000'),
   createUser: (body: Schemas['UserCreate']) => request<User>('/users', 'POST', body),
   updatePreferences: (userId: string, body: Schemas['PreferencesUpdate']) =>
     request<User>(`/users/${userId}/preferences`, 'PATCH', body),

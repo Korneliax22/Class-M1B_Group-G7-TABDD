@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { api, type User } from './api'
+import Nearby from './Nearby'
 import PoiDetails from './PoiDetails'
+import Profile from './Profile'
+import Recommendations from './Recommendations'
 import Search from './Search'
 
-const TABS = ['Search'] as const
+const TABS = ['Search', 'Nearby', 'Profile', 'Recommendations'] as const
 type Tab = (typeof TABS)[number]
 
 export default function App() {
@@ -12,12 +15,15 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('Search')
   const [poiId, setPoiId] = useState<string | null>(null)
 
-  useEffect(() => {
+  // selectUserId: switch to this user after reloading (used after creating a new one)
+  function loadUsers(selectUserId?: string) {
     api.users().then((list) => {
       setUsers(list)
-      if (list.length > 0) setUserId(list[0].user_id)
+      setUserId((current) => selectUserId ?? (current || list[0]?.user_id || ''))
     })
-  }, [])
+  }
+
+  useEffect(() => loadUsers(), [])
 
   return (
     <main className="container">
@@ -49,8 +55,13 @@ export default function App() {
 
       {poiId && <PoiDetails businessId={poiId} userId={userId} onBack={() => setPoiId(null)} />}
 
-      {/* the tab stays mounted (only hidden) while details are open, so search results survive "Back" */}
-      <div hidden={poiId !== null}>{tab === 'Search' && <Search userId={userId} onOpen={setPoiId} />}</div>
+      {/* the tab stays mounted (only hidden) while details are open, so its state survives "Back" */}
+      <div hidden={poiId !== null}>
+        {tab === 'Search' && <Search userId={userId} onOpen={setPoiId} />}
+        {tab === 'Nearby' && <Nearby userId={userId} onOpen={setPoiId} />}
+        {tab === 'Profile' && <Profile userId={userId} active={poiId === null} onOpen={setPoiId} onUsersChanged={loadUsers} />}
+        {tab === 'Recommendations' && <Recommendations userId={userId} active={poiId === null} onOpen={setPoiId} />}
+      </div>
     </main>
   )
 }

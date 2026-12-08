@@ -1,4 +1,5 @@
 import type { Poi } from './api'
+import PoiLink from './PoiLink'
 
 type Props = {
   pois: Poi[]
@@ -12,16 +13,7 @@ export default function PoiList({ pois, onOpen }: Props) {
     <ul>
       {pois.map((p) => (
         <li key={p.business_id}>
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault() // a link only for the look, do not navigate
-              onOpen(p.business_id)
-            }}
-          >
-            {p.name}
-          </a>{' '}
-          ★ {p.stars} ({p.review_count} reviews)
+          <PoiLink businessId={p.business_id} name={p.name} onOpen={onOpen} /> ★ {p.stars} ({p.review_count} reviews)
           {p.score != null && <small> · similarity {p.score.toFixed(2)}</small>}
           <br />
           <small>
