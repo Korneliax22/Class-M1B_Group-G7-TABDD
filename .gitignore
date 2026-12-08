@@ -6,3 +6,9 @@ data_benchmark/
 __pycache__/
 venv/
 .env
+*.zip
+__MACOSX/
+.DS_Store
+.idea/
+frontend/node_modules/
+frontend/dist/
